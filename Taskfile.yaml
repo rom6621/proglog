@@ -1,13 +1,9 @@
 version: "3"
 
 tasks:
-  genproto:
+  compile:
     cmds:
-      - |
-        protoc api/v1/*.proto \
-          --go_out=. \
-          --go_opt=paths=source_relative \
-          --proto_path=.
+      - buf generate
 
   test:
     cmds:
